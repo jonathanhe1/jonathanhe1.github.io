@@ -1,0 +1,527 @@
+<!doctype html>
+<!-- Source: Personal Brand | 2026-12-29 | No Coast for Mac, download and ride guide -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14141b">
+  <meta name="color-scheme" content="dark">
+  <title>No Coast | Indoor Cycling for Mac</title>
+  <meta name="description" content="A free Mac app for controlling an indoor bike trainer. Download No Coast, check trainer compatibility and learn how to ride offline.">
+  <link rel="canonical" href="https://jonathanhe.com/no-coast/">
+  <link rel="icon" href="Icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/no-coast.css">
+  <style>
+    :root {
+      --gutter: clamp(1.25rem, 5.8vw, 6.25rem);
+      --space: clamp(3.75rem, 5.6vw, 6.5rem);
+      --columns: minmax(0, 36fr) minmax(0, 58fr);
+      --gap: 6%;
+      line-height: 1.58;
+    }
+    img { display: block; width: 100%; height: auto; }
+    svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    a { color: var(--ivory); text-underline-offset: .24em; text-decoration-color: var(--slate); }
+    a:hover { color: var(--apricot); text-decoration-color: currentColor; }
+    strong { font-weight: 600; color: var(--ivory); }
+    :focus-visible { outline: 2px solid var(--apricot); outline-offset: 5px; }
+    ::selection { background: var(--apricot); color: var(--ink); }
+    [id] { scroll-margin-top: 1.5rem; }
+    .wrap { width: min(100% - 2 * var(--gutter), 88rem); margin-inline: auto; }
+    .grid { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap); }
+    nav, footer, nav a, footer a, .identity {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+    nav, footer {
+      padding-block: 1rem;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+    nav { border-bottom: 1px solid var(--rule); gap: clamp(1.3rem, 2.8vw, 3.25rem); }
+    nav a, footer a { text-decoration: none; min-height: 44px; }
+    .identity { margin-right: auto; gap: .85rem; }
+    .identity img { width: 2.5rem; border-radius: 22%; }
+    .home { color: var(--muted); }
+    .cover { padding-block: var(--space); align-content: center; }
+    .title { align-self: end; container-type: inline-size; }
+    h1, h2 {
+      font: 700 clamp(2rem, 2.75vw, 2.875rem)/1.04 var(--sans);
+      font-stretch: 68%;
+      font-variation-settings: "wdth" 68;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    h1 {
+      font-size: clamp(4rem, 7vw, 7.25rem);
+      font-size: 21.35cqi;
+      line-height: .98;
+      margin-left: -.035em;
+      white-space: nowrap;
+    }
+    .lead {
+      margin-top: clamp(1rem, 1.65vw, 1.65rem);
+      font: 400 clamp(1.3rem, 1.82vw, 1.82rem)/1.35 var(--serif);
+      letter-spacing: -.022em;
+      text-wrap: balance;
+      max-width: 31ch;
+    }
+    .library {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: clamp(.83rem, 4.45cqi, 1rem);
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+    .release { align-self: start; margin-top: clamp(1.5rem, 2.2vw, 2.5rem); }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.75rem;
+      min-height: 3.5rem;
+      padding: .95rem 1.35rem;
+      background: var(--apricot);
+      color: var(--ink);
+      font-size: 1.025rem;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+    .download:hover { background: var(--ivory); color: var(--ink); }
+    .download svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.85; }
+    .release p { font-size: .91rem; letter-spacing: -.004em; line-height: 1.5; }
+    .spec { margin-top: .9rem; text-wrap: balance; }
+    .warning { margin-top: 1.3rem; color: var(--muted); max-width: 46ch; }
+    .warning a { white-space: nowrap; }
+    .ride { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    .shot { display: block; text-decoration: none; cursor: zoom-in; }
+    .shot img { background: var(--surface); border-radius: .55rem; outline: 1px solid var(--rule); }
+    .shot:hover img { outline-color: var(--steel); }
+    .caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      margin-top: .875rem;
+      color: var(--muted);
+      font-size: .845rem;
+      letter-spacing: .002em;
+    }
+    .caption span:last-child { display: flex; align-items: center; gap: .5rem; color: var(--steel); }
+    .shot:hover .caption span:last-child { color: var(--apricot); }
+
+    /* Keep the simulated-data label visible while inspecting a screenshot. */
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      background: var(--ink);
+      color: var(--ivory);
+      padding: 0;
+      border: 1px solid var(--rule);
+      max-width: min(96vw, 100rem);
+      max-height: 96dvh;
+      border-radius: .5rem;
+    }
+    dialog::backdrop { background: rgb(6 6 10 / .89); }
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .35rem 1rem;
+      font-size: .9rem;
+    }
+    .tools span { margin-right: auto; color: var(--muted); }
+    .pan-hint { display: none; }
+    @media (pointer: coarse), (max-width: 43.75rem) {
+      dialog:has(.zoomed) .pan-hint { display: block; font-size: .75rem; color: var(--ivory); }
+    }
+    .tools button {
+      background: none;
+      border: 0;
+      padding: .45rem .25rem;
+      min-height: 44px;
+      min-width: 44px;
+      font: inherit;
+      font-weight: 500;
+      color: inherit;
+      cursor: pointer;
+    }
+    .tools button:hover { color: var(--apricot); }
+    .viewer {
+      max-height: calc(96dvh - 4rem);
+      max-width: 100%;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: var(--surface);
+    }
+    .viewer:focus-visible { outline-offset: -2px; }
+    .viewer img { width: auto; max-width: 100%; max-height: calc(96dvh - 4rem); margin: auto; }
+    .viewer.zoomed img { width: clamp(56rem, 150vw, 144rem); max-width: none; max-height: none; }
+
+    .mini { color: var(--ivory); background: var(--panel); border-block: 1px solid var(--rule); }
+    .mini .grid { padding-block: calc(var(--space) * .88); align-items: center; }
+    .mini p, .support-intro {
+      max-width: 38ch;
+      margin-top: 1rem;
+      font: 400 clamp(1.08rem, 1.4vw, 1.375rem)/1.53 var(--serif);
+      letter-spacing: -.012em;
+    }
+    .support { padding-block: var(--space); align-items: start; }
+    .support-intro { margin-bottom: 2rem; }
+    .guide h2 { margin-bottom: 1.5rem; }
+    .questions { border-bottom: 1px solid var(--rule); }
+    details { border-top: 1px solid var(--rule); }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      padding-block: 1.15rem;
+      font-size: clamp(1rem, 1.22vw, 1.18rem);
+      line-height: 1.4;
+      font-weight: 500;
+      letter-spacing: -.018em;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '';
+      width: .95rem;
+      height: .95rem;
+      flex: none;
+      background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+                  linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+      color: var(--apricot);
+    }
+    details[open] summary::after { background-size: 100% 1.5px, 0 0; }
+    summary:hover { color: var(--apricot); }
+    summary:focus-visible { outline-offset: -1px; }
+    .answer {
+      padding: 0 1.7rem 1.5rem 0;
+      color: var(--muted);
+      max-width: 66ch;
+      letter-spacing: -.005em;
+    }
+    .answer p + p { margin-top: .8rem; }
+    ol { padding-left: 1.3rem; }
+    li { padding-left: .3rem; }
+    li::marker { color: var(--steel); }
+    li + li { margin-top: .7rem; }
+    footer { border-top: 1px solid var(--rule); justify-content: space-between; padding-bottom: 2rem; }
+
+    @media (max-width: 72rem) {
+      :root { --gutter: 4.5vw; --columns: minmax(0, 39fr) minmax(0, 56fr); --gap: 5%; }
+      .lead { font-size: clamp(1.27rem, 2vw, 1.45rem); }
+      .release p { font-size: .875rem; }
+      .warning { margin-top: 1rem; }
+    }
+    @media (max-width: 56rem) {
+      :root { --gutter: 6vw; --space: clamp(2.4rem, 7.5vw, 3.75rem); }
+      .wrap { max-width: 44rem; }
+      .grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
+      nav { font-size: .855rem; padding-block: .65rem; }
+      .identity span { display: none; }
+      .title { max-width: 100%; }
+      h1 { font-size: min(21.35cqi, 6.25rem); }
+      .lead { max-width: 40ch; font-size: clamp(1.225rem, 3.45vw, 1.55rem); margin-top: .9rem; }
+      .ride { grid-area: auto; }
+      .release { margin: 0; }
+      .release p { font-size: .925rem; }
+      .warning { max-width: 55ch; }
+      .mini .grid { padding-block: var(--space); }
+      .mini p, .support-intro { max-width: 48ch; }
+      .support { row-gap: var(--space); }
+      .support-intro, .guide h2 { margin-bottom: 1.5rem; }
+    }
+    @media (max-width: 34rem) {
+      :root { --gutter: max(1.13rem, 5.6vw); }
+      nav { gap: 1.25rem; }
+      .identity img { width: 2.125rem; }
+      nav a[href="#mini"] { display: none; }
+      .grid:not(.support) { row-gap: 1.45rem; }
+      .download { display: flex; width: 100%; }
+      .caption { margin-top: .65rem; font-size: .8rem; }
+      .shot img { border-radius: .35rem; }
+      .tools { gap: .65rem; font-size: .82rem; padding-inline: .75rem; }
+      .answer { padding-right: .55rem; }
+      .spec { margin-top: .75rem; }
+      .release p { font-size: .888rem; }
+      .mini p, .support-intro { margin-top: .8rem; }
+    }
+    @media (max-width: 23rem) {
+      nav { font-size: .79rem; gap: .85rem; }
+      nav a { gap: .25rem; }
+      .caption { font-size: .75rem; }
+      .caption span:last-child { gap: .25rem; }
+      .download { gap: 1rem; }
+      .lead { font-size: 1.125rem; }
+      .library { font-size: .78rem; }
+      .release .spec { font-size: .84rem; }
+    }
+    @media (max-width: 26rem) and (max-height: 41rem) {
+      .cover { padding-top: 1.6rem; }
+      .grid.cover { row-gap: 1.15rem; }
+    }
+    nav, footer, .caption, .tools { flex-wrap: wrap; row-gap: .25rem; }
+    nav .home { white-space: nowrap; }
+    .download, .release, .title, .ride, .grid > * { min-width: 0; max-width: 100%; }
+    .download { gap: clamp(.55rem, 3vw, 2.75rem); }
+    .library { font-weight: 400; font-size: .94rem; }
+    .warning { max-width: 48ch; line-height: 1.55; }
+    .warning a { white-space: normal; }
+    .warning strong { display: inline; line-height: 1.85; font-size: 1rem; }
+    .features { border-top: 1px solid var(--rule); padding-block: calc(var(--space) * .77); }
+    .features ul { margin-top: 1.8rem; padding: 0; display: grid; list-style: none; grid-template-columns: repeat(3,minmax(0, 1fr)); gap: 2rem 5%; }
+    .features li { margin: 0; padding: 0; font-size: clamp(1rem, 1.12vw, 1.12rem); line-height: 1.5; color: var(--muted); }
+    .features strong { display: block; margin-bottom: .25rem; font-size: 1.13em; letter-spacing: -.015em; }
+    .caption span:last-child { color: var(--muted); }
+    [id] { scroll-margin-top: 1rem; }
+    .tools { position: sticky; top: 0; z-index: 1; background: var(--ink); }
+    .tools span { line-height: 1.35; }
+    @media (max-width: 56rem) {
+      .features ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 7%; }
+      .features { padding-block: var(--space); }
+      .warning { margin-top: 1.15rem; max-width: 56ch; }
+      .release .spec, .release .warning { font-size: .935rem; }
+      .lead { text-wrap: pretty; }
+    }
+    @media (max-width: 40rem) {
+      nav a[href="#mini"], nav a[href="#features"] { display: none; }
+      nav { gap: .25rem clamp(.55rem, 3vw, 1rem); }
+      .features ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+    }
+    @media (max-width: 24rem) {
+      nav { justify-content: space-between; }
+      .release .spec, .release .warning, .library { font-size: .89rem; }
+      .identity { margin: 0; }
+      .identity img { width: 1.8rem; }
+      .caption { column-gap: .45rem; }
+    }
+    @media (max-width: 20rem) {
+      :root { --gutter: 5vw; }
+      .download { padding-inline: .7rem; font-size: .98rem; }
+      nav, footer { justify-content: start; }
+      nav a { min-height: 44px; }
+      .tools span { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="wrap" aria-label="Page">
+    <div class="identity">
+      <img src="Icon.png" width="1024" height="1024" alt="">
+      <span>Indoor Cycling for Mac</span>
+    </div>
+    <a href="#features">Features</a>
+    <a href="#mini">Mini Bar</a>
+    <a href="#trainers">Trainer Support</a>
+    <a href="#guide">Ride Guide</a>
+    <a class="home" href="../index.html#no-coast" aria-label="Home, Jonathan He">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      Home
+    </a>
+  </nav>
+
+  <main>
+    <header class="wrap grid cover">
+      <div class="title">
+        <h1>No Coast</h1>
+        <p class="lead">I wanted a simple, free way to control my indoor bike trainer, so I built No Coast. Feel free to use it too.</p>
+        <p class="library">Built with ChatGPT Astra 6.3</p>
+      </div>
+      <figure class="ride">
+        <a class="shot" href="ride.png" aria-label="Ride View · Simulated Example Enlarge">
+          <img src="ride.png" width="2520" height="1670" alt="Simulated sweet spot ride at 199 watts against a 198-watt target, with five minutes left in the interval." fetchpriority="high">
+          <span class="caption">
+            <span>Ride View · Simulated Example</span>
+            <span>Enlarge <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></span>
+          </span>
+        </a>
+      </figure>
+      <div class="release">
+        <a class="download" href="https://github.com/jonathanhe1/no-coast/releases/latest/download/No-Coast.dmg" aria-describedby="requirements warning">
+          Download for Mac
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
+        </a>
+        <p class="spec" id="requirements">macOS 14 or later · Apple silicon and Intel<br>Free to ride offline. No account or subscription needed.</p>
+        <p class="warning" id="warning"><strong>Before you open it</strong><br>This preview isn’t signed with an Apple Developer ID or notarized by Apple. Your Mac may show a warning or block the app. If that happens, <a href="https://support.apple.com/en-us/102445">read Apple’s guidance</a> before proceeding.</p>
+      </div>
+    </header>
+
+    <section class="wrap features" id="features" aria-labelledby="feature-title">
+      <h2 id="feature-title">Features</h2>
+      <ul>
+        <li><strong>Automatic resistance</strong> A compatible Bluetooth smart trainer adjusts resistance to match each interval. You can also ride at a fixed wattage.</li>
+        <li><strong>120 workouts</strong> Filter by duration, training zone or difficulty. Import your own timed workouts in ZWO format.</li>
+        <li><strong>Seven four-week plans</strong> Pick a start date and ride two or three times a week. You can move rides to fit your schedule.</li>
+        <li><strong>Ramp test</strong> Estimate your functional threshold power (FTP) to set the difficulty of your workouts.</li>
+        <li><strong>Ride history</strong> Review intervals and compare your best efforts. Rides stay on your Mac by default.</li>
+        <li><strong>Exports</strong> Save power readings as a CSV file or export a TCX ride file for Strava.</li>
+      </ul>
+    </section>
+
+    <section class="mini" id="mini" aria-labelledby="mini-title">
+      <div class="wrap grid">
+        <div>
+          <h2 id="mini-title">The Mini Bar</h2>
+          <p>Press M to float the Mini Bar over a movie. You’ll see your watts, cadence and time left. Three beeps count down the last three seconds before each new interval.</p>
+        </div>
+        <figure>
+          <a class="shot" href="mini.png" aria-label="Mini Bar · Simulated Example Enlarge">
+            <img src="mini.png" width="1504" height="328" alt="The same simulated ride in a compact bar with power, time and workout controls.">
+            <span class="caption">
+              <span>Mini Bar · Simulated Example</span>
+              <span>Enlarge <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></span>
+            </span>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap grid support">
+      <section id="trainers" aria-labelledby="trainer-title">
+        <h2 id="trainer-title">Trainer Support</h2>
+        <p class="support-intro">I tested an earlier version on one Wahoo KICKR of unknown generation. Other trainer setups, the ramp test and automatic restart have only been tested in simulation.</p>
+        <div class="questions">
+          <details>
+            <summary>Will my trainer work?</summary>
+            <div class="answer">
+              <p>For most brands, look for <strong>Bluetooth FTMS with target power control</strong> in your trainer’s specs. The trainer needs to accept a wattage target and report power back. A power meter alone can’t change resistance.</p>
+              <p>For older KICKRs, No Coast can also try Wahoo’s own Bluetooth control protocol. No Coast doesn’t control trainers over ANT+ or Wi-Fi.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I set up my first ride?</summary>
+            <div class="answer">
+              <ol>
+                <li>Open the downloaded disk image, drag No Coast into Applications and open it there. If macOS warns you, <a href="#warning">review the installation note</a>.</li>
+                <li>Quit other trainer apps on your Mac and phone. End any bike computer session that controls the trainer, then pedal to wake it.</li>
+                <li>Choose <strong>Connect Trainer</strong>, allow Bluetooth access and select your trainer.</li>
+                <li>Choose <strong>Run Trainer Check</strong>. Pedal steadily for two minutes as the target changes from 60 to 80 to 100 watts and back to 60.</li>
+                <li>Look for <strong>Power followed both steps</strong> and confirmation that the trainer ended ERG mode, its automatic resistance setting. If either check fails, stop pedaling and check the trainer before riding.</li>
+              </ol>
+            </div>
+          </details>
+          <details>
+            <summary>Why doesn’t my trainer appear?</summary>
+            <div class="answer">
+              <p>Turn on Bluetooth on your Mac and allow No Coast under <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>. Pedal to wake the trainer. If No Coast is looking for an old trainer, choose <strong>Cancel Connection</strong>, then <strong>Scan for Trainers</strong>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if the resistance feels wrong?</summary>
+            <div class="answer">
+              <p><strong>Stop pedaling and press Esc to pause.</strong> If Bluetooth drops, No Coast can’t confirm the trainer received the stop command. Check the trainer before resuming.</p>
+              <p>If you see watts but the resistance stays flat, check that your model accepts target power over Bluetooth. Check for a firmware update in the manufacturer’s app, close it and disconnect any other controller. Reconnect in No Coast and choose <strong>Run Trainer Check</strong> again.</p>
+              <p>Still stuck? <a href="https://github.com/jonathanhe1/no-coast/issues">Report the issue on GitHub</a> with the trainer model, firmware, macOS version and last message in <strong>Trainer → Connection Details</strong>. Omit device IDs and personal information.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="guide" id="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Ride Guide</h2>
+        <div class="questions">
+          <details>
+            <summary>Can I try a ride without a trainer?</summary>
+            <div class="answer">
+              <p>Choose a workout and click <strong>Preview</strong>. The app simulates power and cadence, leaves the trainer idle and skips the countdown sounds. It won’t save the ride or advance your plan.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I start a plan or import a workout?</summary>
+            <div class="answer">
+              <p>Under <strong>Plans</strong>, choose a schedule and a start date. Each plan lasts four weeks with two or three rides per week. The dates are suggestions, so you can ride on another day.</p>
+              <p>To bring your own workout, open <strong>Workouts</strong> and press <strong>⌘O</strong> to select a timed, FTP-based cycling workout in <strong>.zwo</strong> format.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How does the FTP Ramp Test work?</summary>
+            <div class="answer">
+              <p>Your functional threshold power (FTP) sets the difficulty of your workouts. If you know it, choose <strong>Set FTP</strong> and enter your watts.</p>
+              <p>To estimate your FTP, choose <strong>Workouts → FTP Ramp Test</strong>. After five minutes of warmup, the target rises by 10 watts (Light) or 20 watts (Standard) each minute. Choose <strong>End Test</strong> when you can’t hold your cadence.</p>
+              <p>With enough readings, the app estimates FTP at 75% of your best measured minute after warmup. You decide whether to use it. The FTP Ramp Test has only been tested in simulation.</p>
+              <p>To ride without an FTP estimate, choose <strong>Ride at Fixed Watts</strong> and set a target.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I follow an interval?</summary>
+            <div class="answer">
+              <p>Choose a workout and click <strong>Start Workout</strong>. <strong>Power</strong> shows the watts your trainer measures. <strong>Target</strong> is what the workout asks for. In ERG mode, your trainer adjusts the resistance as you pedal faster or slower to keep you near the target.</p>
+              <p>Use the up and down arrow keys to adjust the effort. You can mute the countdown with the speaker button or in <strong>Settings</strong>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What happens if I stop pedaling?</summary>
+            <div class="answer">
+              <p>By default, six seconds at zero watts pause a workout. Pedal steadily at 50 rpm or more for a few seconds and watch the timer. If it stays stopped, choose <strong>Resume</strong>.</p>
+              <p>After a manual pause, a reconnect, Mac sleep or 15 minutes away, press <strong>Space</strong> to resume.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Where can I review a ride?</summary>
+            <div class="answer">
+              <p>Open <strong>History</strong> to review your ride. Choose <strong>Power CSV</strong> to export your power readings. <strong>Best Efforts</strong> compares your best average power across rides for 5 seconds, 1 minute, 5 minutes and 20 minutes.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I send rides to Strava?</summary>
+            <div class="answer">
+              <p>You can ride offline. Rides stay on your Mac by default. To share one, choose <strong>History → Export TCX</strong> and <a href="https://www.strava.com/upload/select">upload the file to Strava</a>.</p>
+              <p><strong>Automatic uploads are a limited preview.</strong> They’re off by default and haven’t been tested with a live Strava account. You need a personal developer app, which <a href="https://developers.strava.com/docs/getting-started/">requires a Strava subscription</a>.</p>
+              <p>To opt in, choose <strong>Settings → Connect Strava</strong> and authorize uploads. The app sends only new rides with positive average power when you save them, including ramp tests and early finishes.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a class="home" href="../index.html#no-coast" aria-label="Home, Jonathan He">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      Home
+    </a>
+    <a href="#top">Back to Top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="example">
+    <form class="tools" method="dialog">
+      <span id="example">Simulated Example<small class="pan-hint">Swipe to Pan</small></span>
+      <button type="button" id="zoom" aria-controls="viewer">Zoom In</button>
+      <button autofocus>Close</button>
+    </form>
+    <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Workout Screenshot"></div>
+  </dialog>
+  <script>
+    // A regular link to each PNG still works without script or dialog support.
+    const dialog = document.querySelector('dialog');
+    const viewer = document.querySelector('#viewer');
+    const zoom = document.querySelector('#zoom');
+    function setZoom(enlarged) {
+      viewer.classList.toggle('zoomed', enlarged);
+      zoom.textContent = enlarged ? 'Fit' : 'Zoom In';
+      viewer.scrollTo(0, 0);
+    }
+    if (dialog.showModal) {
+      for (const link of document.querySelectorAll('.shot')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          viewer.replaceChildren(link.querySelector('img').cloneNode());
+          dialog.showModal();
+          setZoom(window.innerWidth < 700);
+        });
+      }
+      zoom.addEventListener('click', () => setZoom(!viewer.classList.contains('zoomed')));
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  </script>
+</body>
+</html>

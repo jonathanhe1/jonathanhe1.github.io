@@ -1,0 +1,186 @@
+/* Source: Jonathan He Personal Brand | 2026-12-29 | Personal introduction and project index */
+body { letter-spacing: -.012em; }
+.column {
+  width: min(35rem, calc(100% - clamp(2.75rem, 12vw, 6rem)));
+  margin: auto;
+  padding: clamp(3.5rem, 7.4vw, 6rem) 0 4rem;
+  font-size: 1.075rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.word { width: 11.75rem; max-width: 86%; }
+h2 { color: var(--ivory); font-size: 1.5rem; }
+h1::after, main h2::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--rule);
+  margin-block: 1.6rem;
+}
+.statement {
+  font: 400 clamp(1.43rem, 3vw, 1.78rem)/1.34 var(--serif);
+  color: var(--ivory);
+  letter-spacing: -.029em;
+  text-wrap: balance;
+}
+.owners { margin-top: 1.25rem; text-wrap: balance; }
+@media (min-width: 39rem) { .owners span { display: block; } }
+.description { text-wrap: pretty; }
+.intro a {
+  color: var(--ivory);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--slate);
+  text-underline-offset: .16em;
+}
+.work,.personal { margin-top: clamp(3.25rem, 7vw, 4.5rem); }
+.work h2::after { margin-bottom: .9rem; }
+.list { list-style: none; padding: 0; }
+.project {
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  scroll-margin-block: 4rem;
+}
+.project::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 6px;
+}
+.project-link {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding-block: .855rem;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.project-name,.description { display: block; }
+.project-name { color: var(--ivory); font-weight: 530; }
+.description { color: var(--muted); }
+.project.live::before,.project:focus-within::before {
+  background: rgb(245 240 231 / .055);
+  transform: scaleX(1.045);
+}
+.picture {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--subtle);
+  opacity: 0;
+  pointer-events: none;
+  cursor: zoom-in;
+}
+.picture svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.45; }
+.picture img { display:none; }
+.picture:focus-visible { opacity: 1; pointer-events: auto; }
+@media (min-width: 45rem) and (hover:hover) { .picture { right: -3.625rem; } }
+@media (max-width: 44.99rem) { .project:has(.picture:focus-visible) .project-link { padding-right: 3rem; } }
+.personal img { float: right; width: min(22%, 7.5rem); margin: 5.04rem 0 .7rem 1.75rem; border-radius: 3px; }
+.personal p + p { margin-top: 1.15rem; }
+footer, .photo-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1.6rem;
+}
+footer { margin-top: 2.5rem; }
+footer a, dialog a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ivory); }
+footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
+.primary { color: var(--apricot); }
+@media (hover:hover) {
+  .intro a:hover { color: var(--apricot); text-decoration-color: currentColor; }
+  .primary:hover { color: var(--ivory); }
+}
+@media (hover:none), (any-pointer:coarse) {
+  .picture { position: relative; right: auto; opacity: 1; pointer-events: auto; margin-right: -.5rem; margin-left: .5rem; flex-shrink: 0; }
+  .project:has(.picture:focus-visible) .project-link { padding-right: 0; }
+}
+@media (max-width: 40rem) {
+  .column { font-size: 1.025rem; padding: 3rem 0 2.5rem; }
+  .word { width: 10.5rem; }
+  h1::after, main h2::after { margin-block: 1.25rem; }
+  .work h2::after { margin-bottom: .6rem; }
+  .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
+  h2 { font-size: 1.325rem; }
+  .photo-end { display: block; }
+  .photo-end span { display: block; }
+  footer { column-gap: 1.15rem; }
+  .photo .photo-end { padding-top: .25rem; }
+}
+@media (forced-colors: active) {
+  .word { background: #14141b; forced-color-adjust: none; }
+}
+@media print {
+  #floating, dialog, .picture { display: none; }
+}
+#floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+}
+#floating.show { visibility: visible; will-change: transform; }
+.plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 8px 14px -7px rgb(0 0 0 / .5), 0 20px 50px -12px rgb(0 0 0 / .53);
+  outline: 1px solid rgb(245 240 231 / .2);
+  outline-offset: -1px;
+  background: var(--panel);
+}
+.plate img { width: 100%; height: 100%; }
+.plate.current { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #floating.show .current { animation: reveal .18s cubic-bezier(.22,.78,.2,1) both; }
+  @keyframes reveal { from { transform: translate(-50%, -50%) scale(.95); } to { transform: translate(-50%, -50%) scale(1); } }
+}
+dialog form { display: flex; justify-content: flex-end; }
+dialog button { min-width: 44px; min-height: 44px; padding: 0; background: transparent; border: 0; }
+dialog button:focus-visible { outline-offset: 0; }
+.photo { width: max-content; padding: .25rem 1rem .5rem; }
+.photo figure { width: min(80vw, 44rem); }
+.photo img { max-height: 67dvh; width: auto; margin: auto; }
+.photo-end { justify-content: space-between; margin-top: .5rem; gap: 0 1rem; }
+.photo-end span { font-size: .93rem; color: var(--muted); }
+.note { width: min(92vw, 34rem); padding: .75rem clamp(1.25rem, 4vw, 2.5rem) 1.6rem; }
+.note h2 { margin-top: .2rem; }
+.note p { margin-top: 1rem; letter-spacing: -.012em; font: 400 1.1rem var(--sans); color: var(--text); line-height: 1.58; }
+.note a { margin-top: 1.25rem; }
+.simulation {
+  padding: 5.5% 6% 0;
+  background: var(--ink);
+  height: 100%;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.ride-title {
+  font-size: 6cqi;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 68;
+  font-weight: 700;
+}
+.ride-title span { float: right; font-size: 4.4cqi; font-weight: 500; font-variation-settings: "wdth" 100; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.metrics { font-size: 5.25cqi; display: flex; align-items: baseline; justify-content: space-between; margin-top: 2%; }
+.metrics b { padding-left: .3em; font-size: 8cqi; letter-spacing: -.035em; font-weight: 570; color: var(--apricot); }
+.simulation svg { width: 100%; stroke: none; }
+.photo .simulation { margin: auto; width: min(100%, 28rem); height: auto; aspect-ratio: 1.65; border-radius: 4px; padding: min(5%, 1.4rem); }
+.photo:has(.simulation) figure { max-width: 28rem; }
