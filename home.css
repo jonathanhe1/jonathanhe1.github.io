@@ -81,8 +81,7 @@ h1::after, main h2::after {
 .picture svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.45; }
 .picture img { display:none; }
 .picture:focus-visible { opacity: 1; pointer-events: auto; }
-@media (min-width: 45rem) and (hover:hover) { .picture { right: -3.625rem; } }
-@media (max-width: 44.99rem) { .project:has(.picture:focus-visible) .project-link { padding-right: 3rem; } }
+.project:has(.picture:focus-visible) .project-link { padding-right: 3rem; }
 .personal img { float: right; width: min(22%, 7.5rem); margin: 5.04rem 0 .7rem 1.75rem; border-radius: 3px; }
 .personal p + p { margin-top: 1.15rem; }
 footer, .photo-end {
