@@ -8,7 +8,7 @@ body { letter-spacing: -.012em; }
   line-height: 1.55;
   color: var(--muted);
 }
-.word { width: 11.75rem; max-width: 86%; }
+.word { width: 20rem; max-width: 92%; }
 h2 { color: var(--ivory); font-size: 1.5rem; }
 h1::after, main h2::after {
   content: '';
@@ -105,7 +105,7 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 }
 @media (max-width: 40rem) {
   .column { font-size: 1.025rem; padding: 3rem 0 2.5rem; }
-  .word { width: 10.5rem; }
+  .word { width: min(16.5rem, 76vw); }
   h1::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
   .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
