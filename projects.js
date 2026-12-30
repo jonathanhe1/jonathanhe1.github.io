@@ -50,16 +50,21 @@
   const projects = Array.from(list.children, row => {
     const link = row.querySelector('.project-link');
     const picture = row.querySelector('.picture');
-    const image = picture.querySelector('img');
+    const images = Array.from(picture.querySelectorAll('img'));
+    const [image] = images;
+    const otherBrand = row.querySelector('.brand-link');
     const plate = document.createElement('div');
     plate.className = 'plate';
     const app = row.classList.contains('app');
     const ratio = app ? 1.65 : Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
     const ride = app ? workout() : null;
-    plate.append(app ? ride.card : image.cloneNode());
+    const frames = images.map(img => img.cloneNode());
+    if (app) plate.append(ride.card);
+    else plate.append(...frames);
     floating.append(plate);
-    image.decode?.().catch(() => {});
-    return {row,link,picture,image,plate,ratio,app,ride,slant:Number(row.dataset.slant)};
+    for (const img of frames) img.decode?.().catch(() => {});
+    if (otherBrand) frames[1].hidden = true;
+    return {row,link,picture,image,frames,otherBrand,plate,ratio,app,ride,slant:Number(row.dataset.slant)};
   });
 
   let clock = 0, box, w, h, above;
@@ -122,6 +127,15 @@
   function show(item, mode, pointer) {
     if (dismissed === item || photo.open || (item !== active && document.querySelector('dialog[open]'))) return;
     const {plate, row, ratio, slant} = item;
+    // Both square photos are already decoded. Keep the same moving frame between names.
+    if (item.otherBrand) {
+      const target = pointer?.target || document.activeElement;
+      const paseo = item.otherBrand.contains(target);
+      if (item.frames[0].hidden !== paseo) {
+        item.frames[0].hidden = paseo;
+        item.frames[1].hidden = !paseo;
+      }
+    }
     const first = !active || trigger !== mode;
     if (active !== item || trigger !== mode) {
       box = row.getBoundingClientRect();
@@ -176,7 +190,7 @@
     function point(e) {
       if (e.pointerType === 'mouse' && e.buttons === 0) show(item, 'mouse', e);
     }
-    row.addEventListener('pointerenter', point);
+    row.addEventListener('pointerover', point);
     row.addEventListener('pointermove', point, {passive:true});
     row.addEventListener('pointerleave', () => {
       if (dismissed === item) dismissed = null;
@@ -196,18 +210,29 @@
       if (!standard(e)) return;
       e.preventDefault();
       const simulation = app ? workout() : null;
-      photo.querySelector('figure').replaceChildren(simulation ? simulation.card : image.cloneNode());
-      photo.querySelector('#caption').textContent = image.alt;
-      const action = photo.querySelector('.primary');
-      photo.querySelector('.second-brand')?.remove();
-      const otherBrand = row.querySelector('.brand-link');
-      if (otherBrand) {
-        const second = otherBrand.cloneNode(true);
-        second.className = 'primary second-brand';
-        action.after(second);
+      const figure = photo.querySelector('figure');
+      const footer = photo.querySelector('.photo-end');
+      photo.setAttribute('aria-label',picture.getAttribute('aria-label'));
+      figure.classList.toggle('pair',!!item.otherBrand);
+      if (item.otherBrand) {
+        footer.replaceChildren();
+        figure.replaceChildren(...[link,item.otherBrand].map((brand,i) => {
+          const action = brand.cloneNode(true);
+          action.className = i ? 'primary second-brand' : 'primary';
+          const img = item.frames[i].cloneNode();
+          img.hidden = false;
+          action.prepend(img);
+          return action;
+        }));
+      } else {
+        figure.replaceChildren(simulation ? simulation.card : image.cloneNode());
+        const caption = document.createElement('span');
+        caption.textContent = image.alt;
+        const action = link.cloneNode();
+        action.className = 'primary';
+        action.textContent = app ? 'No Coast for Mac' : 'See Collection';
+        footer.replaceChildren(caption,action);
       }
-      action.href = link.getAttribute('href');
-      action.textContent = app ? 'No Coast for Mac' : otherBrand ? 'HiEnd Accents' : 'See Collection';
       open(photo,picture);
       if (simulation) runRide(simulation.set,true);
     });

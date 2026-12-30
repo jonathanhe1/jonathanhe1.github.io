@@ -8,7 +8,7 @@ body { letter-spacing: -.012em; }
   line-height: 1.55;
   color: var(--muted);
 }
-.word { width: 20rem; max-width: 92%; }
+.word { width: 100%; }
 h2 { color: var(--ivory); font-size: 1.5rem; }
 h1::after, main h2::after {
   content: '';
@@ -110,7 +110,6 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 }
 @media (max-width: 40rem) {
   .column { font-size: 1.025rem; padding: 3rem 0 2.5rem; }
-  .word { width: min(16.5rem, 76vw); }
   h1::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
   .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
@@ -153,6 +152,7 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 }
 .plate img { width: 100%; height: 100%; }
 .plate.current { opacity: 1; }
+.plate img[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   #floating.show .current { animation: reveal .18s cubic-bezier(.22,.78,.2,1) both; }
   @keyframes reveal { from { transform: translate(-50%, -50%) scale(.95); } to { transform: translate(-50%, -50%) scale(1); } }
@@ -165,8 +165,18 @@ dialog button:focus-visible { outline-offset: 0; }
 .photo img { max-height: 67dvh; width: auto; margin: auto; }
 .photo-end { justify-content: space-between; margin-top: .5rem; gap: 0 1rem; }
 .photo-end span { font-size: .93rem; color: var(--muted); }
-.photo-end:has(.second-brand) { display: flex; justify-content: flex-start; gap: 0 1.35rem; }
-.photo-end:has(.second-brand) span { flex-basis: 100%; }
+.photo-end:empty { display: none; }
+.photo .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  width: min(84vw, 54rem, 130dvh);
+  gap: 1rem;
+}
+.pair a { display: block; text-align: center; line-height: 2.75; }
+.pair img { width: 100%; }
+@media (max-width: 37rem) and (orientation: portrait) {
+  .photo .pair { grid-template-columns: 1fr; width: min(80vw, 35dvh); gap: .25rem; }
+}
 .note { width: min(92vw, 34rem); padding: .75rem clamp(1.25rem, 4vw, 2.5rem) 1.6rem; }
 .note h2 { margin-top: .2rem; }
 .note p { margin-top: 1rem; letter-spacing: -.012em; font: 400 1.1rem var(--sans); color: var(--text); line-height: 1.58; }
