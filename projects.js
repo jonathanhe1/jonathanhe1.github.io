@@ -162,8 +162,11 @@
   function open(dialog, origin) {
     hide();
     dialog.addEventListener('close', () => {
+      // Native focus restoration can finish before close fires. Respect a subsequent Tab.
+      if (document.activeElement !== origin && document.activeElement !== document.body) return;
       dismissed = projects.find(item => item.row.contains(origin));
-      origin.focus({preventScroll: true});
+      if (document.activeElement !== origin) origin.focus({preventScroll: true});
+      if (active && active === dismissed) hide();
     }, {once:true});
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -195,9 +198,16 @@
       const simulation = app ? workout() : null;
       photo.querySelector('figure').replaceChildren(simulation ? simulation.card : image.cloneNode());
       photo.querySelector('#caption').textContent = image.alt;
-      const action = photo.querySelector('a');
+      const action = photo.querySelector('.primary');
+      photo.querySelector('.second-brand')?.remove();
+      const otherBrand = row.querySelector('.brand-link');
+      if (otherBrand) {
+        const second = otherBrand.cloneNode(true);
+        second.className = 'primary second-brand';
+        action.after(second);
+      }
       action.href = link.getAttribute('href');
-      action.textContent = app ? 'No Coast for Mac ' : row === projects[0].row ? 'Visit HiEnd Accents ' : 'See Collection ';
+      action.textContent = app ? 'No Coast for Mac' : otherBrand ? 'HiEnd Accents' : 'See Collection';
       open(photo,picture);
       if (simulation) runRide(simulation.set,true);
     });

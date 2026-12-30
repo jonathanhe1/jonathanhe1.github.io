@@ -25,7 +25,7 @@ h1::after, main h2::after {
   text-wrap: balance;
 }
 .owners { margin-top: 1.25rem; text-wrap: balance; }
-@media (min-width: 39rem) { .owners span { display: block; } }
+.owners + .owners { margin-top: .7rem; }
 .description { text-wrap: pretty; }
 .intro a {
   color: var(--ivory);
@@ -51,7 +51,7 @@ h1::after, main h2::after {
   pointer-events: none;
   border-radius: 6px;
 }
-.project-link {
+.project > .project-link, .brands {
   display: block;
   flex: 1;
   min-width: 0;
@@ -61,6 +61,12 @@ h1::after, main h2::after {
 }
 .project-name,.description { display: block; }
 .project-name { color: var(--ivory); font-weight: 530; }
+.brands { position: relative; }
+.brands a { text-decoration: none; }
+.brands .project-link::after { content: ''; position: absolute; inset: 0; }
+.brand-link { position: relative; padding-block: .55rem; }
+.brands a:is(:focus-visible,:hover) { text-decoration: underline; text-underline-offset: .2em; }
+.picture { z-index: 1; }
 .description { color: var(--muted); }
 .project.live::before,.project:focus-within::before {
   background: rgb(245 240 231 / .055);
@@ -81,7 +87,7 @@ h1::after, main h2::after {
 .picture svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.45; }
 .picture img { display:none; }
 .picture:focus-visible { opacity: 1; pointer-events: auto; }
-.project:has(.picture:focus-visible) .project-link { padding-right: 3rem; }
+.project:has(.picture:focus-visible) > :first-child { padding-right: 3rem; }
 .personal img { float: right; width: min(22%, 7.5rem); margin: 5.04rem 0 .7rem 1.75rem; border-radius: 3px; }
 .personal p + p { margin-top: 1.15rem; }
 footer, .photo-end {
@@ -100,7 +106,7 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 }
 @media (hover:none), (any-pointer:coarse) {
   .picture { position: relative; right: auto; opacity: 1; pointer-events: auto; margin-right: -.5rem; margin-left: .5rem; flex-shrink: 0; }
-  .project:has(.picture:focus-visible) .project-link { padding-right: 0; }
+  .project:has(.picture:focus-visible) > :first-child { padding-right: 0; }
 }
 @media (max-width: 40rem) {
   .column { font-size: 1.025rem; padding: 3rem 0 2.5rem; }
@@ -159,9 +165,14 @@ dialog button:focus-visible { outline-offset: 0; }
 .photo img { max-height: 67dvh; width: auto; margin: auto; }
 .photo-end { justify-content: space-between; margin-top: .5rem; gap: 0 1rem; }
 .photo-end span { font-size: .93rem; color: var(--muted); }
+.photo-end:has(.second-brand) { display: flex; justify-content: flex-start; gap: 0 1.35rem; }
+.photo-end:has(.second-brand) span { flex-basis: 100%; }
 .note { width: min(92vw, 34rem); padding: .75rem clamp(1.25rem, 4vw, 2.5rem) 1.6rem; }
 .note h2 { margin-top: .2rem; }
 .note p { margin-top: 1rem; letter-spacing: -.012em; font: 400 1.1rem var(--sans); color: var(--text); line-height: 1.58; }
+.note .question { font: 400 clamp(1.24rem, 3vw, 1.5rem)/1.35 var(--serif); letter-spacing: -.025em; color: var(--ivory); }
+.note form { position: sticky; top: -.75rem; z-index: 1; background: var(--panel); }
+@media (max-width: 40rem) { .note p:not(.question) { font-size: 1rem; } }
 .note a { margin-top: 1.25rem; }
 .simulation {
   padding: 5.5% 6% 0;
