@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source: Personal Brand | 2026-12-29 | No Coast for Mac, download and ride guide -->
+<!-- Source: Personal Brand | 2026-12-30 | No Coast for Mac, download and ride guide -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -324,7 +324,7 @@
     <a href="#mini">Mini Bar</a>
     <a href="#trainers">Trainer Support</a>
     <a href="#guide">Ride Guide</a>
-    <a class="home" href="../index.html#no-coast" aria-label="Home, Jonathan He">
+    <a class="home" href="../index.html" aria-label="Home, Jonathan He">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
       Home
     </a>
@@ -486,7 +486,7 @@
     </div>
   </main>
   <footer class="wrap">
-    <a class="home" href="../index.html#no-coast" aria-label="Home, Jonathan He">
+    <a class="home" href="../index.html" aria-label="Home, Jonathan He">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
       Home
     </a>
@@ -502,6 +502,10 @@
     <div class="viewer" id="viewer" tabindex="0" role="region" aria-label="Workout Screenshot"></div>
   </dialog>
   <script>
+    // Bare directory URLs on the website, explicit filenames for the offline copy.
+    if (/^https?:$/.test(location.protocol)) {
+      for (const link of document.querySelectorAll('a.home')) link.href = '../';
+    }
     // A regular link to each PNG still works without script or dialog support.
     const dialog = document.querySelector('dialog');
     const viewer = document.querySelector('#viewer');

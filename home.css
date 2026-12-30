@@ -1,4 +1,4 @@
-/* Source: Jonathan He Personal Brand | 2026-12-29 | Personal introduction and project index */
+/* Source: Jonathan He Personal Brand | 2026-12-30 | Personal introduction and project index */
 body { letter-spacing: -.012em; }
 .column {
   width: min(35rem, calc(100% - clamp(2.75rem, 12vw, 6rem)));
@@ -25,7 +25,6 @@ h1::after, main h2::after {
   text-wrap: balance;
 }
 .owners { margin-top: 1.25rem; text-wrap: balance; }
-.owners + .owners { margin-top: .7rem; }
 .description { text-wrap: pretty; }
 .intro a {
   color: var(--ivory);
@@ -35,6 +34,7 @@ h1::after, main h2::after {
 }
 .work,.personal { margin-top: clamp(3.25rem, 7vw, 4.5rem); }
 .work h2::after { margin-bottom: .9rem; }
+.touch-hint { display: none; }
 .list { list-style: none; padding: 0; }
 .project {
   position: relative;
@@ -105,11 +105,65 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
   .primary:hover { color: var(--ivory); }
 }
 @media (hover:none), (any-pointer:coarse) {
-  .picture { position: relative; right: auto; opacity: 1; pointer-events: auto; margin-right: -.5rem; margin-left: .5rem; flex-shrink: 0; }
+  body:has(#floating.peeking) :is(.head, .intro, .work-heading, .personal, footer, .project:not(.live) > :first-child) {
+    opacity: .16;
+  }
+  .work-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+  .work:has(.picture[aria-haspopup]) .touch-hint {
+    display: block;
+    color: var(--subtle);
+    font-size: .825rem;
+  }
+  .picture {
+    position: relative;
+    right: auto;
+    opacity: 1;
+    pointer-events: auto;
+    flex: none;
+    width: clamp(54px, 18vw, 80px);
+    height: clamp(52px, 16vw, 66px);
+    margin-left: clamp(12px, 4vw, 24px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .picture[aria-haspopup] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .picture svg { display: none; }
+  .picture img {
+    display: block;
+    grid-area: 1 / 1;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 3px 9px #0003;
+    outline: 1px solid #f5f0e724;
+    outline-offset: -1px;
+    transform: rotate(-2.4deg);
+  }
+  .picture:has(img + img) img { width: 76%; height: auto; aspect-ratio: 1; }
+  .picture img:first-of-type:not(:last-child) { z-index: 1; transform: translate(-13%, 5%) rotate(-6deg); }
+  .picture img + img { transform: translate(16%, -6%) rotate(8deg); }
+  .app .picture img { object-fit: contain; height: auto; transform: rotate(2deg); }
+  .project.live .picture img { outline-color: var(--apricot); }
+  .project:focus-within:not(.live):not(:has(:focus-visible))::before { background: none; }
+  .brands a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }
   .project:has(.picture:focus-visible) > :first-child { padding-right: 0; }
 }
 @media (max-width: 40rem) {
-  .column { font-size: 1.025rem; padding: 3rem 0 2.5rem; }
+  .column { font-size: 1.025rem; padding: clamp(2rem, 9vw, 3rem) 0 2.5rem; width: min(35rem, 89vw); }
+  .statement { font-size: clamp(1.45rem, 6.5vw, 1.78rem); }
+  .owners { margin-top: .8rem; text-wrap: pretty; line-height: 1.6; }
+  .owners a:last-child { display: inline-block; }
+  .work, .personal { margin-top: 2.5rem; }
+  .description { font-size: .95em; line-height: 1.42; margin-top: .2rem; }
+  .project > .project-link, .brands { padding-block: .95rem; }
+  .project-name { font-weight: 560; }
+  .personal p + p { margin-top: 1rem; }
+  footer { margin-top: 1.6rem; }
   h1::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
   .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
