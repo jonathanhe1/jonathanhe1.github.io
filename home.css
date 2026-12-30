@@ -10,7 +10,7 @@ body { letter-spacing: -.012em; }
 }
 .word { width: 100%; }
 h2 { color: var(--ivory); font-size: 1.5rem; }
-h1::after, main h2::after {
+.head::after, main h2::after {
   content: '';
   display: block;
   width: 3rem;
@@ -24,7 +24,6 @@ h1::after, main h2::after {
   letter-spacing: -.029em;
   text-wrap: balance;
 }
-.owners { margin-top: 1.25rem; text-wrap: balance; }
 .description { text-wrap: pretty; }
 .intro a {
   color: var(--ivory);
@@ -156,15 +155,13 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 @media (max-width: 40rem) {
   .column { font-size: 1.025rem; padding: clamp(2rem, 9vw, 3rem) 0 2.5rem; width: min(35rem, 89vw); }
   .statement { font-size: clamp(1.45rem, 6.5vw, 1.78rem); }
-  .owners { margin-top: .8rem; text-wrap: pretty; line-height: 1.6; }
-  .owners a:last-child { display: inline-block; }
   .work, .personal { margin-top: 2.5rem; }
   .description { font-size: .95em; line-height: 1.42; margin-top: .2rem; }
   .project > .project-link, .brands { padding-block: .95rem; }
   .project-name { font-weight: 560; }
   .personal p + p { margin-top: 1rem; }
   footer { margin-top: 1.6rem; }
-  h1::after, main h2::after { margin-block: 1.25rem; }
+  .head::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
   .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
   h2 { font-size: 1.325rem; }
