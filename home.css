@@ -25,7 +25,7 @@ h2 { color: var(--ivory); font-size: 1.5rem; }
   text-wrap: balance;
 }
 .description { text-wrap: pretty; }
-:is(.intro, .owners) a {
+.intro a {
   color: var(--ivory);
   text-decoration-thickness: 1px;
   text-decoration-color: var(--slate);
@@ -94,13 +94,12 @@ footer, .photo-end {
   flex-wrap: wrap;
   gap: .35rem 1.6rem;
 }
-.owners { margin-top: 2.5rem; }
-footer { margin-top: .6rem; }
+footer { margin-top: 2.5rem; }
 footer a, dialog a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ivory); }
 footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 .primary { color: var(--apricot); }
 @media (hover:hover) {
-  :is(.intro, .owners) a:hover { color: var(--apricot); text-decoration-color: currentColor; }
+  .intro a:hover { color: var(--apricot); text-decoration-color: currentColor; }
   .primary:hover { color: var(--ivory); }
 }
 @media (hover:none), (any-pointer:coarse) {
@@ -145,7 +144,7 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
   .project > .project-link, .brands { padding-block: .95rem; }
   .project-name { font-weight: 560; }
   .personal p + p { margin-top: 1rem; }
-  .owners { margin-top: 2rem; }
+  footer { margin-top: 1.6rem; }
   .head::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
   .personal {
