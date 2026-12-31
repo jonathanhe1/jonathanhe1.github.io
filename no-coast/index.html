@@ -351,7 +351,7 @@
           Download for Mac
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
         </a>
-        <p class="spec" id="requirements">v1.5.0 · macOS 14 or later · Apple silicon and Intel<br>Free to ride offline. No account or subscription needed.</p>
+        <p class="spec" id="requirements">v1.5.1 · macOS 14 or later · Apple silicon and Intel<br>Free to ride offline. No account or subscription needed.</p>
         <p class="warning" id="warning"><strong>Before you open it</strong><br>This preview isn’t signed with an Apple Developer ID or notarized by Apple. Your Mac may show a warning or block the app. If that happens, <a href="https://support.apple.com/en-us/102445">read Apple’s guidance</a> before proceeding.</p>
       </div>
     </header>
@@ -372,7 +372,7 @@
       <div class="wrap grid">
         <div>
           <h2 id="mini-title">The Mini Bar</h2>
-          <p>Press M to float the Mini Bar over a movie. You’ll see your watts, cadence and time left. Three beeps count down to the next interval. Press R for a minute of easy spinning without losing your place.</p>
+          <p>Press M to float the Mini Bar over a movie. You’ll see your watts, cadence, estimated calories and time left. Three beeps count down to the next interval. Press R for a minute of easy spinning without losing your place.</p>
         </div>
         <figure>
           <a class="shot" href="mini.png" aria-label="Mini Bar · Simulated Example Enlarge">
@@ -468,6 +468,13 @@
               <p>By default, six seconds at zero watts pause your workout. To resume, pedal steadily at 50 rpm or more for about three seconds. This works even if the ride pauses before your first pedal stroke.</p>
               <p>If you click <strong>Pause</strong> or press <strong>Space</strong>, stop pedaling first. Then pedal to resume. A brief push won’t restart the timer.</p>
               <p>Press <strong>Esc</strong> or choose <strong>Stay Paused</strong> to keep the timer stopped. Press <strong>Space</strong> or choose <strong>Resume</strong> when you’re ready. You’ll also need to resume manually after a reconnect, Mac sleep or 15 minutes away.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How are calories estimated?</summary>
+            <div class="answer">
+              <p>Before you start, <strong>Est. Calories</strong> uses the planned watts and duration. As you ride, the estimate uses power readings from your trainer. Pauses and skipped time add nothing. Missing readings can make the estimate low.</p>
+              <p><strong>Work</strong> measures energy at the pedals in kilojoules (kJ). Your body also loses energy as heat. A practical cycling estimate is about one food calorie (kcal) per kJ of work. For example, an hour at 200 W produces 720 kJ of work and burns roughly 720 kcal.</p>
             </div>
           </details>
           <details>
