@@ -102,66 +102,36 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
   .intro a:hover { color: var(--apricot); text-decoration-color: currentColor; }
   .primary:hover { color: var(--ivory); }
 }
-@media (hover:none), (any-pointer:coarse) {
-  .picture {
-    position: relative;
-    right: auto;
-    opacity: 1;
-    pointer-events: auto;
-    flex: none;
-    width: clamp(54px, 18vw, 80px);
-    height: clamp(52px, 16vw, 66px);
-    margin-left: clamp(12px, 4vw, 24px);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .picture svg { display: none; }
-  .picture img {
-    display: block;
-    grid-area: 1 / 1;
-    pointer-events: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 3px 9px #0003;
-    outline: 1px solid #f5f0e724;
-    outline-offset: -1px;
-  }
-  .picture:has(img + img) img { width: 76%; height: auto; aspect-ratio: 1; }
-  .picture img:first-of-type:not(:last-child) { z-index: 1; transform: translate(-13%, 5%) rotate(-6deg); }
-  .picture img + img { transform: translate(16%, -6%) rotate(8deg); }
-  .app .picture img { object-fit: contain; height: auto; }
-  .project.live .picture img { outline-color: var(--apricot); }
-  .project:focus-within:not(.live):not(:has(:focus-visible))::before { background: none; }
+/* Keep narrow windows and touch-first screens text-only, including landscape. */
+@media (max-width: 40rem), (hover: none) and (pointer: coarse) {
+  .picture, .personal img, #floating { display: none; }
+  .project:focus-within:not(:has(:focus-visible))::before { background: none; }
   .brands a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }
-  .project:has(.picture:focus-visible) > :first-child { padding-right: 0; }
 }
 @media (max-width: 40rem) {
-  .column { font-size: 1.025rem; padding: clamp(2rem, 9vw, 3rem) 0 2.5rem; width: min(35rem, 89vw); }
+  .column {
+    width: min(30.75rem, calc(100% - clamp(2.5rem, 12vw, 6rem)));
+    padding: clamp(2rem, 9vw, 3rem) 0 2.5rem;
+    font-size: 1.025rem;
+  }
   .statement { font-size: clamp(1.45rem, 6.5vw, 1.78rem); }
-  .work, .personal { margin-top: 2.5rem; }
-  .description { font-size: .95em; line-height: 1.42; margin-top: .2rem; }
+  .work { margin-top: 3.2rem; }
+  .description { margin-top: .19rem; line-height: 1.5; }
   .project > .project-link, .brands { padding-block: .95rem; }
   .project-name { font-weight: 560; }
-  .personal p + p { margin-top: 1rem; }
-  footer { margin-top: 1.6rem; }
+  .personal { margin-top: 2.45rem; }
+  .personal p + p { margin-top: 1.12rem; }
+  footer { margin-top: 2rem; column-gap: 1.15rem; }
   .head::after, main h2::after { margin-block: 1.25rem; }
-  .work h2::after { margin-bottom: .6rem; }
-  .personal {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(64px, 19vw, 82px);
-    align-items: center;
-    gap: 1.15rem 1rem;
-  }
-  .personal img { float: none; grid-area: 1 / 2; margin: 0; width: 100%; }
-  .personal h2 { grid-area: 1 / 1; }
-  .personal h2::after { margin-bottom: 0; }
-  .bio { grid-column: 1 / -1; }
+  .work h2::after { margin-bottom: .8rem; }
+  .personal h2::after { margin-bottom: 1.65rem; }
   h2 { font-size: 1.325rem; }
-  .photo-end { display: block; }
-  .photo-end span { display: block; }
-  footer { column-gap: 1.15rem; }
-  .photo .photo-end { padding-top: .25rem; }
+}
+@media (min-width: 480px) and (max-width: 40rem) {
+  .column { line-height: 1.6; font-size: 1.0625rem; }
+  .work { margin-top: 4rem; }
+  .personal { margin-top: 3.15rem; }
+  .description { margin-top: .26rem; }
 }
 @media (forced-colors: active) {
   .word { background: #14141b; forced-color-adjust: none; }
