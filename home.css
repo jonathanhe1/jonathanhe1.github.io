@@ -25,7 +25,7 @@ h2 { color: var(--ivory); font-size: 1.5rem; }
   text-wrap: balance;
 }
 .description { text-wrap: pretty; }
-.intro a {
+:is(.intro, .owners) a {
   color: var(--ivory);
   text-decoration-thickness: 1px;
   text-decoration-color: var(--slate);
@@ -33,7 +33,6 @@ h2 { color: var(--ivory); font-size: 1.5rem; }
 }
 .work,.personal { margin-top: clamp(3.25rem, 7vw, 4.5rem); }
 .work h2::after { margin-bottom: .9rem; }
-.touch-hint { display: none; }
 .list { list-style: none; padding: 0; }
 .project {
   position: relative;
@@ -95,24 +94,16 @@ footer, .photo-end {
   flex-wrap: wrap;
   gap: .35rem 1.6rem;
 }
-footer { margin-top: 2.5rem; }
+.owners { margin-top: 2.5rem; }
+footer { margin-top: .6rem; }
 footer a, dialog a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ivory); }
 footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
 .primary { color: var(--apricot); }
 @media (hover:hover) {
-  .intro a:hover { color: var(--apricot); text-decoration-color: currentColor; }
+  :is(.intro, .owners) a:hover { color: var(--apricot); text-decoration-color: currentColor; }
   .primary:hover { color: var(--ivory); }
 }
 @media (hover:none), (any-pointer:coarse) {
-  body:has(#floating.peeking) :is(.head, .intro, .work-heading, .personal, footer, .project:not(.live) > :first-child) {
-    opacity: .16;
-  }
-  .work-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-  .work:has(.picture[aria-haspopup]) .touch-hint {
-    display: block;
-    color: var(--subtle);
-    font-size: .825rem;
-  }
   .picture {
     position: relative;
     right: auto;
@@ -123,11 +114,6 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
     height: clamp(52px, 16vw, 66px);
     margin-left: clamp(12px, 4vw, 24px);
     -webkit-tap-highlight-color: transparent;
-  }
-  .picture[aria-haspopup] {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    user-select: none;
   }
   .picture svg { display: none; }
   .picture img {
@@ -141,12 +127,11 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
     box-shadow: 0 3px 9px #0003;
     outline: 1px solid #f5f0e724;
     outline-offset: -1px;
-    transform: rotate(-2.4deg);
   }
   .picture:has(img + img) img { width: 76%; height: auto; aspect-ratio: 1; }
   .picture img:first-of-type:not(:last-child) { z-index: 1; transform: translate(-13%, 5%) rotate(-6deg); }
   .picture img + img { transform: translate(16%, -6%) rotate(8deg); }
-  .app .picture img { object-fit: contain; height: auto; transform: rotate(2deg); }
+  .app .picture img { object-fit: contain; height: auto; }
   .project.live .picture img { outline-color: var(--apricot); }
   .project:focus-within:not(.live):not(:has(:focus-visible))::before { background: none; }
   .brands a { display: inline-block; padding-block: .6rem; margin-block: -.6rem; }
@@ -160,10 +145,19 @@ footer a, dialog form, dialog a { font-size: 1rem; font-weight: 500; }
   .project > .project-link, .brands { padding-block: .95rem; }
   .project-name { font-weight: 560; }
   .personal p + p { margin-top: 1rem; }
-  footer { margin-top: 1.6rem; }
+  .owners { margin-top: 2rem; }
   .head::after, main h2::after { margin-block: 1.25rem; }
   .work h2::after { margin-bottom: .6rem; }
-  .personal img { margin: 4.25rem 0 .45rem 1rem; width: 25%; }
+  .personal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(64px, 19vw, 82px);
+    align-items: center;
+    gap: 1.15rem 1rem;
+  }
+  .personal img { float: none; grid-area: 1 / 2; margin: 0; width: 100%; }
+  .personal h2 { grid-area: 1 / 1; }
+  .personal h2::after { margin-bottom: 0; }
+  .bio { grid-column: 1 / -1; }
   h2 { font-size: 1.325rem; }
   .photo-end { display: block; }
   .photo-end span { display: block; }

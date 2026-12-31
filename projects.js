@@ -110,7 +110,7 @@
     if (!active) return;
     active.plate.classList.remove('current');
     active.row.classList.remove('live');
-    floating.classList.remove('show','peeking');
+    floating.classList.remove('show');
     active = trigger = null;
   }
   function runRide(animateRide, inDialog = false) {
@@ -131,9 +131,7 @@
     // Both square photos are already decoded. Keep the same moving frame between names.
     if (item.otherBrand) {
       const target = pointer?.target || document.activeElement;
-      const paseo = mode === 'touch'
-        ? pointer.clientX > item.picture.getBoundingClientRect().left + item.picture.offsetWidth * .65
-        : item.otherBrand.contains(target);
+      const paseo = item.otherBrand.contains(target);
       if (item.frames[0].hidden !== paseo) {
         item.frames[0].hidden = paseo;
         item.frames[1].hidden = !paseo;
@@ -149,31 +147,27 @@
       }
       dismissed = null;
       const room = Math.max(box.top, innerHeight - box.bottom);
-      const clearance = mode === 'touch' ? Math.min(256, innerHeight * .32 + 46) : Math.min(280,innerHeight*.33);
+      const clearance = Math.min(280,innerHeight*.33);
       above = box.top >= clearance || box.top > innerHeight - box.bottom;
       h = Math.floor(Math.min(item.app ? 182 : 210, innerHeight * .32, (innerWidth - 40) / ratio, room - 46));
-      // Leave the strip of thumbnails visible while a finger moves between rows.
-      if (mode === 'touch') h = Math.min(h, Math.floor((item.picture.getBoundingClientRect().left - box.left - 14) / ratio));
       if (h < 75) return hide();
       w = Math.round(h * ratio);
       plate.style.width = w+'px';
       plate.style.height = h+'px';
       active = item;
       trigger = mode;
-      floating.classList.toggle('peeking',mode === 'touch');
       plate.classList.add('current');
       row.classList.add('live');
       if (item.app) runRide(item.ride.set);
     }
     const follow = mode === 'mouse' && !reduced.matches;
     const safe = (v,min,max) => Math.max(min,Math.min(v,max));
-    const px = mode === 'touch' ? box.left + w/2 : follow ? pointer.clientX : box.left + box.width * .66;
+    const px = follow ? pointer.clientX : box.left + box.width * .66;
     const dy = follow ? safe((pointer.clientY-box.top)/box.height,0,1) : .5;
     const cx = safe(px, w/2 + 16, innerWidth - w/2 - 16);
     const offset = 18 + h/2 + 36 * (above ? 1-dy : dy);
     const cy = safe(above ? box.top - offset : box.bottom + offset,h/2 + 14,innerHeight - h/2 - 14);
-    const angle = follow ? slant + ((cx - box.left)/box.width - .5) * 2.6
-      : mode === 'touch' && !reduced.matches ? slant : 0;
+    const angle = follow ? slant + ((cx - box.left)/box.width - .5) * 2.6 : 0;
     // No delayed enter, timers, or queued transitions between neighboring links.
     move(cx,cy,angle,follow,first);
     floating.classList.add('show');
@@ -193,44 +187,6 @@
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  // A quick tap still opens the accessible viewer. Hold a thumbnail and slide
-  // along the photos to peek, then lift to dismiss without following a link.
-  let press, suppressClick;
-  function peek(e) {
-    clearTimeout(press.timer);
-    suppressClick = press.picture;
-    const item = projects.find(({row}) => {
-      const r = row.getBoundingClientRect();
-      return e.clientY >= r.top && e.clientY < r.bottom;
-    });
-    if (item) show(item, 'touch', e);
-    else hide();
-  }
-  function endPress() {
-    if (!press) return;
-    clearTimeout(press.timer);
-    press = null;
-    if (trigger === 'touch') hide();
-  }
-  list.addEventListener('pointerdown', e => {
-    endPress();
-    suppressClick = null;
-    const picture = e.target.closest('.picture');
-    if (!picture || !modal || !e.isPrimary || e.pointerType !== 'touch') return;
-    dismissed = null;
-    picture.setPointerCapture(e.pointerId);
-    press = {picture, id:e.pointerId, x:e.clientX, y:e.clientY, timer:setTimeout(() => peek(e), 190)};
-  });
-  list.addEventListener('pointermove', e => {
-    if (press?.id !== e.pointerId) return;
-    if (suppressClick) peek(e);
-    else if (Math.hypot(e.clientX-press.x, e.clientY-press.y) > 9) endPress();
-  });
-  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
-    list.addEventListener(event, e => { if (press?.id === e.pointerId) endPress(); });
-  }
-  window.addEventListener('pagehide',endPress);
-  window.addEventListener('blur',endPress);
   for (const item of projects) {
     const {row,link,picture,image,app} = item;
     function point(e) {
@@ -252,18 +208,9 @@
     });
     if (!modal) continue;
     picture.setAttribute('aria-haspopup','dialog');
-    // A swipe that starts on a photo scrolls normally until a hold has opened the preview.
-    picture.addEventListener('touchmove', e => {
-      if (e.touches.length > 1) return endPress();
-      if (press && suppressClick && e.cancelable) e.preventDefault();
-    }, {passive:false});
     picture.addEventListener('click', e => {
       if (!standard(e)) return;
       e.preventDefault();
-      if (suppressClick === picture && e.detail) {
-        suppressClick = null;
-        return;
-      }
       const simulation = app ? workout() : null;
       const figure = photo.querySelector('figure');
       const footer = photo.querySelector('.photo-end');
