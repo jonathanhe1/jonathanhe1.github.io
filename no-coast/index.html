@@ -351,7 +351,7 @@
           Download for Mac
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
         </a>
-        <p class="spec" id="requirements">v1.4.3 · macOS 14 or later · Apple silicon and Intel<br>Free to ride offline. No account or subscription needed.</p>
+        <p class="spec" id="requirements">v1.5.0 · macOS 14 or later · Apple silicon and Intel<br>Free to ride offline. No account or subscription needed.</p>
         <p class="warning" id="warning"><strong>Before you open it</strong><br>This preview isn’t signed with an Apple Developer ID or notarized by Apple. Your Mac may show a warning or block the app. If that happens, <a href="https://support.apple.com/en-us/102445">read Apple’s guidance</a> before proceeding.</p>
       </div>
     </header>
@@ -361,9 +361,9 @@
       <ul>
         <li><strong>Automatic resistance</strong> A compatible Bluetooth smart trainer adjusts resistance to match each interval. You can also ride at a fixed wattage.</li>
         <li><strong>120 workouts</strong> Filter by duration, training zone or difficulty. Import your own timed workouts in ZWO format.</li>
-        <li><strong>Seven four-week plans</strong> Pick a start date and ride two or three times a week. You can move rides to fit your schedule.</li>
+        <li><strong>Seven four-week plans</strong> Pick a start date and ride two or three times a week. Swap a workout for a shorter or easier one in the same zone.</li>
         <li><strong>Ramp test</strong> Estimate your functional threshold power (FTP) to set the difficulty of your workouts.</li>
-        <li><strong>Ride history</strong> Review intervals and compare your best efforts. Rides stay on your Mac by default.</li>
+        <li><strong>Ride history</strong> Compare time on target and planned work with your previous ride. Rides stay on your Mac by default.</li>
         <li><strong>Exports</strong> Save power readings as a CSV file or export a TCX ride file for Strava.</li>
       </ul>
     </section>
@@ -372,7 +372,7 @@
       <div class="wrap grid">
         <div>
           <h2 id="mini-title">The Mini Bar</h2>
-          <p>Press M to float the Mini Bar over a movie. You’ll see your watts, cadence and time left. Three beeps count down the last three seconds before each new interval.</p>
+          <p>Press M to float the Mini Bar over a movie. You’ll see your watts, cadence and time left. Three beeps count down to the next interval. Press R for a minute of easy spinning without losing your place.</p>
         </div>
         <figure>
           <a class="shot" href="mini.png" aria-label="Mini Bar · Simulated Example Enlarge">
@@ -389,7 +389,7 @@
     <div class="wrap grid support">
       <section id="trainers" aria-labelledby="trainer-title">
         <h2 id="trainer-title">Trainer Support</h2>
-        <p class="support-intro">I tested an earlier version on one Wahoo KICKR of unknown generation. Other trainer setups, the ramp test and automatic restart have only been tested in simulation.</p>
+        <p class="support-intro">I tested an earlier version on one Wahoo KICKR of unknown generation. Other trainer setups, the ramp test, automatic restart and the recovery button have only been tested in simulation.</p>
         <div class="questions">
           <details>
             <summary>Will my trainer work?</summary>
@@ -441,6 +441,7 @@
             <summary>How do I start a plan or import a workout?</summary>
             <div class="answer">
               <p>Under <strong>Plans</strong>, choose a schedule and a start date. Each plan lasts four weeks with two or three rides per week. The dates are suggestions, so you can ride on another day.</p>
+              <p>Short on time? Open a planned ride and choose <strong>Alternatives</strong> next to its name. Pick a shorter ride in the same zone. Only that day changes. Choose <strong>Restore</strong> in the same menu to switch back before you finish the ride.</p>
               <p>To bring your own workout, open <strong>Workouts</strong> and press <strong>⌘O</strong> to select a timed, FTP-based cycling workout in <strong>.zwo</strong> format.</p>
             </div>
           </details>
@@ -457,6 +458,7 @@
             <summary>How do I follow an interval?</summary>
             <div class="answer">
               <p>Choose a workout and click <strong>Start Workout</strong>. <strong>Power</strong> shows the watts your trainer measures. <strong>Target</strong> is what the workout asks for. In ERG mode, your trainer adjusts the resistance as you pedal faster or slower to keep you near the target.</p>
+              <p>Press <strong>R</strong> or click <strong>Recover 60s</strong> to spin easily for a minute. Your interval resumes where you left off as resistance gradually builds back up. Choose <strong>End Recovery</strong> to return sooner.</p>
               <p>Use the up and down arrow keys to adjust the effort. You can mute the countdown with the speaker button or in <strong>Settings</strong>.</p>
             </div>
           </details>
@@ -471,7 +473,8 @@
           <details>
             <summary>Where can I review a ride?</summary>
             <div class="answer">
-              <p>Open <strong>History</strong> to review your ride. Choose <strong>Power CSV</strong> to export your power readings. <strong>Best Efforts</strong> compares your best average power across rides for 5 seconds, 1 minute, 5 minutes and 20 minutes.</p>
+              <p>Open <strong>History</strong> and select a ride. <strong>Workout Results</strong> compares it with your previous attempt. You’ll see time within 5% of your live target and the share of planned work you completed. Both exclude added recovery. Missing readings can produce a range for planned work.</p>
+              <p>Choose <strong>Power CSV</strong> to export your power readings. <strong>Best Efforts</strong> compares your best average power across rides for 5 seconds, 1 minute, 5 minutes and 20 minutes.</p>
             </div>
           </details>
           <details>
